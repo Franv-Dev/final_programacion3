@@ -148,7 +148,8 @@ Para agregar otro descuento se crea una clase nueva, sin tocar las existentes ni
 
 - `hooks/useProducts.js` consume GraphQL con Apollo Client, usando `useState` y `useEffect`.
 - `components/` solo muestra datos y maneja el formulario.
-- El buscador filtra en el navegador la lista ya cargada.
+- El buscador y los filtros (todos, disponibles, agotados) actúan en el navegador sobre la lista ya cargada.
+- Cada tarjeta suma o resta stock con la mutation `updateStock`; los botones se bloquean mientras guarda para no pisar cambios.
 
 ## Uso de Inteligencia Artificial
 

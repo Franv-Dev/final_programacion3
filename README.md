@@ -2,6 +2,16 @@
 
 Sistema de administración de productos (NestJS + GraphQL + MongoDB y ReactJS) y ejercicio de lógica del teclado telefónico.
 
+## Tecnologías
+
+Node.js, NestJS, GraphQL (Apollo), MongoDB (Mongoose), React, Vite y Apollo Client.
+
+## Arquitectura
+
+```
+React -> useProducts -> Apollo Client -> GraphQL -> Resolver -> Service -> Repository -> MongoDB
+```
+
 ## Estructura
 
 | Carpeta | Contenido | Rama |
@@ -43,6 +53,26 @@ docker run -d --name mongo-tienda -p 27017:27017 mongo:8
 
 Para usar otra base (por ejemplo Atlas), definir la variable `MONGO_URI`. Por defecto es `mongodb://localhost:27017/tienda`.
 
+### Variables de entorno (opcionales)
+
+| Variable | Dónde | Valor por defecto |
+| --- | --- | --- |
+| `MONGO_URI` | backend | `mongodb://localhost:27017/tienda` |
+| `PORT` | backend | `3000` |
+| `VITE_API_URL` | frontend | `http://localhost:3000/graphql` |
+
+Si el puerto 3000 está ocupado (PowerShell, una terminal para cada uno):
+
+```powershell
+# en backend/
+$env:PORT=3001; npm start
+
+# en frontend/
+$env:VITE_API_URL='http://localhost:3001/graphql'; npm run dev
+```
+
+El backend solo acepta pedidos del navegador desde `http://localhost:5173`.
+
 ### Backend
 
 ```bash
@@ -65,6 +95,23 @@ npm run dev
 ```
 
 Abrir `http://localhost:5173`.
+
+## Funcionalidades
+
+- **Lógica:** muestra la secuencia de teclas y el total de pulsaciones.
+- **API:** listar productos, buscar por id, registrar y actualizar stock.
+- **Interfaz:** listado, buscador por nombre, estado disponible o agotado, filtros con contadores, alta de productos, botones para sumar y restar stock, avisos de carga y error.
+
+## Validaciones
+
+| Regla | Mensaje |
+| --- | --- |
+| El nombre no puede estar vacío | `El nombre es obligatorio` |
+| El precio no puede ser negativo | `El precio no puede ser negativo` |
+| El stock no puede ser menor que cero | `El stock no puede ser menor que cero` |
+| El producto tiene que existir | `No existe el producto con id N` |
+
+Están en `ProductsService`. GraphQL además controla el tipo de cada dato.
 
 ## Operaciones GraphQL
 
@@ -151,8 +198,19 @@ Para agregar otro descuento se crea una clase nueva, sin tocar las existentes ni
 - El buscador y los filtros (todos, disponibles, agotados) actúan en el navegador sobre la lista ya cargada.
 - Cada tarjeta suma o resta stock con la mutation `updateStock`; los botones se bloquean mientras guarda para no pisar cambios.
 
+## Control de versiones
+
+Una rama por enunciado (`Logica_1`, `Backend_2`, `Frontend_3`) y otra para la documentación (`Readme`). Cada una se une a `develop` con `git merge --no-ff`, y `develop` pasa a `main` en la entrega. Los commits usan prefijos `feat`, `test`, `docs` y `chore`.
+
+## Pruebas
+
+- `node --test logica/teclado.test.js`: ejemplo `PERRO`, teclas de 3 y 4 letras, frases y entradas inválidas.
+- `npm test` en `backend/`: alta, búsqueda, validaciones y actualización de stock con un repositorio en memoria.
+
 ## Uso de Inteligencia Artificial
 
 | Herramienta | Para qué se usó |
 | --- | --- |
-| Claude (Claude Code) | Generar el código de los tres enunciados y las pruebas, redactar este README y armar ramas y commits |
+| Claude (Claude Code) | Generar el código de los tres enunciados y las pruebas, rediseñar el frontend, cargar productos de ejemplo, redactar este README y armar ramas y commits |
+
+Lo generado se verificó con las pruebas automáticas, con las operaciones GraphQL contra MongoDB y en el navegador (listado, buscador, filtro de agotados y botones de stock).

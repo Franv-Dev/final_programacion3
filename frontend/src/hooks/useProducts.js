@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { client } from '../api/apolloClient';
-import { CREATE_PRODUCT, GET_PRODUCTS } from '../api/productQueries';
+import { CREATE_PRODUCT, GET_PRODUCTS, UPDATE_STOCK } from '../api/productQueries';
 
 // Toda la comunicacion con el backend queda aca, los componentes solo muestran datos
 export function useProducts() {
@@ -25,5 +25,16 @@ export function useProducts() {
     setProducts((actuales) => [...actuales, data.createProduct]);
   }
 
-  return { products, loading, error, addProduct };
+  async function updateStock(id, stock) {
+    const { data } = await client.mutate({
+      mutation: UPDATE_STOCK,
+      variables: { id, stock },
+      fetchPolicy: 'no-cache',
+    });
+    setProducts((actuales) =>
+      actuales.map((p) => (p.id === id ? { ...p, stock: data.updateStock.stock } : p)),
+    );
+  }
+
+  return { products, loading, error, addProduct, updateStock };
 }

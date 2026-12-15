@@ -21,3 +21,12 @@ export const CREATE_PRODUCT = gql`
     }
   }
 `;
+
+export const UPDATE_STOCK = gql`
+  mutation UpdateStock($id: Int!, $stock: Int!) {
+    updateStock(id: $id, stock: $stock) {
+      id
+      stock
+    }
+  }
+`;

@@ -23,6 +23,8 @@ Las ramas se integran en `develop`.
 
 ```bash
 node logica/teclado.js PERRO
+node logica/teclado.js hola mundo
+node logica/teclado.js
 node --test logica/teclado.test.js
 ```
 
@@ -90,7 +92,7 @@ mutation {
 
 Guardo las letras de cada tecla en un objeto. Para cada letra busco su tecla y la repito según la posición que ocupa. El total es la suma de todas las pulsaciones. Las letras repetidas se procesan una por una.
 
-El enunciado dice "letras sin repetir", pero también pide procesar repetidas y usa `PERRO` de ejemplo, así que las acepto. Las mayúsculas se pasan a minúsculas. No se aceptan espacios, números, tildes ni ñ.
+El enunciado dice "letras sin repetir", pero también pide procesar repetidas y usa `PERRO` de ejemplo, así que las acepto. Las mayúsculas se pasan a minúsculas. Se aceptan frases: los espacios se ignoran. No se aceptan números, símbolos, tildes ni ñ. Si se ejecuta sin argumentos, pide la palabra por consola.
 
 ### Patrón Repository
 

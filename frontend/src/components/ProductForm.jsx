@@ -6,6 +6,7 @@ export default function ProductForm({ onSubmit }) {
   const [form, setForm] = useState(VACIO);
   const [error, setError] = useState('');
   const [sending, setSending] = useState(false);
+  const [success, setSuccess] = useState('');
 
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -14,10 +15,12 @@ export default function ProductForm({ onSubmit }) {
   async function handleSubmit(e) {
     e.preventDefault();
     setError('');
+    setSuccess('');
     setSending(true);
     try {
       await onSubmit({ name: form.name, price: Number(form.price), stock: Number(form.stock) });
       setForm(VACIO);
+      setSuccess(`"${form.name.trim()}" se registró correctamente`);
     } catch (err) {
       // el mensaje viene de las validaciones del backend
       setError(err.message);
@@ -43,6 +46,7 @@ export default function ProductForm({ onSubmit }) {
       </label>
       <button disabled={sending}>{sending ? 'Guardando...' : 'Registrar'}</button>
       {error && <p className="error" role="alert">{error}</p>}
+      {success && <p className="success" role="status">{success}</p>}
     </form>
   );
 }

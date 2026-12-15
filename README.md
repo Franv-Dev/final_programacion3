@@ -200,7 +200,7 @@ Para agregar otro descuento se crea una clase nueva, sin tocar las existentes ni
 
 ## Control de versiones
 
-Una rama por enunciado (`Logica_1`, `Backend_2`, `Frontend_3`) y otra para la documentación (`Readme`). Cada una se une a `develop` con `git merge --no-ff`, y `develop` pasa a `main` en la entrega. Los commits usan prefijos `feat`, `test`, `docs` y `chore`.
+Una rama por enunciado (`Logica_1`, `Backend_2`, `Frontend_3`). Cada una se une a `develop` con `git merge --no-ff`, y `develop` pasa a `main` en la entrega. Los commits usan prefijos `feat`, `test`, `docs` y `chore`.
 
 ## Pruebas
 
